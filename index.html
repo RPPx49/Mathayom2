@@ -11,132 +11,58 @@
             box-sizing: border-box;
         }
         
-        @keyframes float {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         
-        @keyframes shimmer {
-            0% { background-position: -1000px 0; }
-            100% { background-position: 1000px 0; }
+        @keyframes flipCard {
+            0% { transform: rotateY(0deg); }
+            100% { transform: rotateY(180deg); }
         }
         
-        @keyframes flip {
-            0% { transform: rotateY(0deg) scale(1); }
-            50% { transform: rotateY(90deg) scale(1.05); }
-            100% { transform: rotateY(180deg) scale(1); }
+        @keyframes scaleIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
         }
         
-        @keyframes bounce {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            25% { transform: scale(1.15) rotate(-5deg); }
-            75% { transform: scale(1.15) rotate(5deg); }
+        @keyframes success {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
         }
         
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.5); }
-            50% { box-shadow: 0 0 40px rgba(59, 130, 246, 0.8); }
-        }
-        
-        @keyframes confetti {
-            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
-            100% { transform: translateY(500px) rotate(720deg); opacity: 0; }
-        }
-        
-        @keyframes sparkle {
-            0%, 100% { opacity: 0; transform: scale(0); }
-            50% { opacity: 1; transform: scale(1); }
-        }
-        
-        .float-animation {
-            animation: float 3s ease-in-out infinite;
-        }
-        
-        .shimmer {
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
-            background-size: 1000px 100%;
-            animation: shimmer 2s infinite;
+        .fade-in {
+            animation: fadeIn 0.5s ease-out;
         }
         
         .card-flip {
-            animation: flip 0.6s ease-in-out;
-            transform-style: preserve-3d;
+            animation: flipCard 0.4s ease-out;
         }
         
-        .card-bounce {
-            animation: bounce 0.5s ease-in-out;
+        .scale-in {
+            animation: scaleIn 0.3s ease-out;
         }
         
-        .pulse-glow {
-            animation: pulse-glow 2s ease-in-out infinite;
+        .success-animation {
+            animation: success 0.5s ease-out;
         }
         
         .card {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.3s ease;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
         
-        .card::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-        
-        .card:hover::before {
-            opacity: 1;
+        .card:hover {
+            transform: translateY(-4px);
         }
         
         .matched {
             pointer-events: none;
+            opacity: 0.9;
         }
         
-        .confetti {
-            position: fixed;
-            width: 10px;
-            height: 10px;
-            pointer-events: none;
-            animation: confetti 3s ease-out forwards;
-        }
-        
-        .sparkle {
-            position: absolute;
-            width: 20px;
-            height: 20px;
-            animation: sparkle 1s ease-in-out infinite;
-        }
-        
-        .gradient-text {
-            background: linear-gradient(45deg, #FF6B6B, #4ECDC4, #45B7D1, #FFA07A);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            background-clip: text;
-            -webkit-text-fill-color: transparent;
-            animation: gradient-shift 3s ease infinite;
-        }
-        
-        @keyframes gradient-shift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-        
-        .star {
-            position: absolute;
-            font-size: 24px;
-            opacity: 0;
-            animation: star-twinkle 2s ease-in-out infinite;
-        }
-        
-        @keyframes star-twinkle {
-            0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
-            50% { opacity: 1; transform: scale(1) rotate(180deg); }
+        .glass {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
         }
     </style>
   <style>@view-transition { navigation: auto; }</style>
@@ -146,16 +72,16 @@
   <div id="app" class="w-full h-full"></div>
   <script>
         const defaultConfig = {
-            background_color: "#6366F1",
+            background_color: "#F8FAFC",
             surface_color: "#FFFFFF",
-            text_color: "#1E293B",
-            primary_action_color: "#F59E0B",
+            text_color: "#0F172A",
+            primary_action_color: "#3B82F6",
             secondary_action_color: "#10B981",
-            font_family: "Mitr",
+            font_family: "Inter",
             font_size: 16,
-            game_title: "🎮 เกมจับคู่ชิ้นส่วนคอมพิวเตอร์",
-            instruction_text: "คลิกที่การ์ดเพื่อพลิกและจับคู่ชิ้นส่วนคอมพิวเตอร์ให้ถูกต้อง!",
-            success_message: "🎉 เก่งมาก! จับคู่ได้ครบทุกคู่แล้ว"
+            game_title: "จับคู่ชิ้นส่วนคอมพิวเตอร์",
+            instruction_text: "คลิกการ์ดเพื่อหาคู่ที่ตรงกัน",
+            success_message: "ยินดีด้วย! คุณทำได้สำเร็จ 🎉"
         };
 
         const items = [
@@ -181,60 +107,29 @@
             return cardPairs.sort(() => Math.random() - 0.5);
         }
 
-        function createConfetti() {
-            const colors = ['#FF6B6B', '#4ECDC4', '#45B7D1', '#FFA07A', '#F7DC6F', '#BB8FCE'];
-            for (let i = 0; i < 50; i++) {
-                setTimeout(() => {
-                    const confetti = document.createElement('div');
-                    confetti.className = 'confetti';
-                    confetti.style.left = Math.random() * window.innerWidth + 'px';
-                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
-                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
-                    document.body.appendChild(confetti);
-                    setTimeout(() => confetti.remove(), 3000);
-                }, i * 30);
-            }
-        }
-
         function createCardElement(card, index) {
             const cardDiv = document.createElement('div');
-            cardDiv.className = 'card bg-white rounded-2xl shadow-2xl cursor-pointer transition-all duration-300 hover:scale-105 hover:rotate-2 flex items-center justify-center p-6 min-h-[140px] border-4 relative';
+            cardDiv.className = 'card glass rounded-2xl shadow-lg cursor-pointer flex items-center justify-center p-6 min-h-[120px] border-2';
             cardDiv.style.borderColor = window.elementSdk?.config?.primary_action_color || defaultConfig.primary_action_color;
             cardDiv.style.backgroundColor = window.elementSdk?.config?.surface_color || defaultConfig.surface_color;
             cardDiv.dataset.index = index;
             cardDiv.dataset.id = card.id;
             cardDiv.dataset.type = card.type;
 
-            // Add sparkle effect
-            const sparkle1 = document.createElement('div');
-            sparkle1.className = 'sparkle';
-            sparkle1.textContent = '✨';
-            sparkle1.style.top = '5px';
-            sparkle1.style.right = '5px';
-            sparkle1.style.animationDelay = '0s';
-            
-            const sparkle2 = document.createElement('div');
-            sparkle2.className = 'sparkle';
-            sparkle2.textContent = '⭐';
-            sparkle2.style.bottom = '5px';
-            sparkle2.style.left = '5px';
-            sparkle2.style.animationDelay = '0.5s';
-
             const content = document.createElement('div');
             content.className = 'text-center hidden';
             
             if (card.type === 'icon') {
-                content.innerHTML = `<div class="text-7xl transform transition-transform duration-300">${card.icon}</div>`;
+                content.innerHTML = `<div class="text-6xl">${card.icon}</div>`;
             } else {
-                content.innerHTML = `<div class="font-bold text-2xl" style="color: ${window.elementSdk?.config?.text_color || defaultConfig.text_color}">${card.name}</div>`;
+                const textColor = window.elementSdk?.config?.text_color || defaultConfig.text_color;
+                content.innerHTML = `<div class="font-semibold text-xl" style="color: ${textColor}">${card.name}</div>`;
             }
 
             const back = document.createElement('div');
-            back.className = 'text-7xl';
+            back.className = 'text-5xl opacity-40';
             back.textContent = '❓';
 
-            cardDiv.appendChild(sparkle1);
-            cardDiv.appendChild(sparkle2);
             cardDiv.appendChild(back);
             cardDiv.appendChild(content);
 
@@ -249,14 +144,14 @@
             }
 
             cardDiv.classList.add('card-flip');
-            cardDiv.children[2].classList.add('hidden');
-            cardDiv.children[3].classList.remove('hidden');
+            cardDiv.children[0].classList.add('hidden');
+            cardDiv.children[1].classList.remove('hidden');
 
             flippedCards.push({ card, cardDiv, index });
 
             if (flippedCards.length === 2) {
                 canFlip = false;
-                setTimeout(checkMatch, 1000);
+                setTimeout(checkMatch, 800);
             }
         }
 
@@ -264,45 +159,31 @@
             const [first, second] = flippedCards;
 
             if (first.card.id === second.card.id && first.card.type !== second.card.type) {
-                first.cardDiv.classList.add('matched', 'card-bounce');
-                second.cardDiv.classList.add('matched', 'card-bounce');
-                
                 const successColor = window.elementSdk?.config?.secondary_action_color || defaultConfig.secondary_action_color;
+                
+                first.cardDiv.classList.add('matched', 'success-animation');
+                second.cardDiv.classList.add('matched', 'success-animation');
+                
                 first.cardDiv.style.backgroundColor = successColor;
                 second.cardDiv.style.backgroundColor = successColor;
                 first.cardDiv.style.borderColor = successColor;
                 second.cardDiv.style.borderColor = successColor;
-                first.cardDiv.style.transform = 'scale(1.1)';
-                second.cardDiv.style.transform = 'scale(1.1)';
-                
-                // Add stars
-                [first.cardDiv, second.cardDiv].forEach(div => {
-                    const star = document.createElement('div');
-                    star.className = 'star';
-                    star.textContent = '⭐';
-                    star.style.top = '-10px';
-                    star.style.right = '-10px';
-                    div.appendChild(star);
-                });
                 
                 matchedPairs++;
 
                 if (matchedPairs === items.length) {
-                    setTimeout(() => {
-                        showSuccessMessage();
-                        createConfetti();
-                    }, 500);
+                    setTimeout(showSuccessMessage, 500);
                 }
             } else {
                 setTimeout(() => {
                     first.cardDiv.classList.remove('card-flip');
-                    first.cardDiv.children[2].classList.remove('hidden');
-                    first.cardDiv.children[3].classList.add('hidden');
+                    first.cardDiv.children[0].classList.remove('hidden');
+                    first.cardDiv.children[1].classList.add('hidden');
 
                     second.cardDiv.classList.remove('card-flip');
-                    second.cardDiv.children[2].classList.remove('hidden');
-                    second.cardDiv.children[3].classList.add('hidden');
-                }, 600);
+                    second.cardDiv.children[0].classList.remove('hidden');
+                    second.cardDiv.children[1].classList.add('hidden');
+                }, 500);
             }
 
             flippedCards = [];
@@ -312,7 +193,7 @@
         function showSuccessMessage() {
             const successDiv = document.getElementById('success-message');
             successDiv.classList.remove('hidden');
-            successDiv.classList.add('card-bounce', 'pulse-glow');
+            successDiv.classList.add('scale-in');
         }
 
         function resetGame() {
@@ -323,7 +204,7 @@
             
             const successDiv = document.getElementById('success-message');
             successDiv.classList.add('hidden');
-            successDiv.classList.remove('pulse-glow');
+            successDiv.classList.remove('scale-in');
             
             renderGame();
         }
@@ -334,7 +215,10 @@
 
             cards.forEach((card, index) => {
                 const cardElement = createCardElement(card, index);
-                gameGrid.appendChild(cardElement);
+                setTimeout(() => {
+                    cardElement.classList.add('fade-in');
+                    gameGrid.appendChild(cardElement);
+                }, index * 50);
             });
         }
 
@@ -352,33 +236,40 @@
             const instructionText = config.instruction_text || defaultConfig.instruction_text;
             const successMessage = config.success_message || defaultConfig.success_message;
 
-            appDiv.style.background = `linear-gradient(135deg, ${backgroundColor} 0%, ${backgroundColor}dd 100%)`;
+            appDiv.style.backgroundColor = backgroundColor;
             appDiv.style.fontFamily = `${customFont}, ${baseFontStack}`;
 
             const titleElement = document.getElementById('title');
             if (titleElement) {
                 titleElement.textContent = gameTitle;
-                titleElement.style.fontSize = `${baseSize * 2.5}px`;
+                titleElement.style.color = textColor;
+                titleElement.style.fontSize = `${baseSize * 2}px`;
             }
 
             const instructionElement = document.getElementById('instruction');
             if (instructionElement) {
                 instructionElement.textContent = instructionText;
-                instructionElement.style.color = '#FFFFFF';
-                instructionElement.style.fontSize = `${baseSize * 1.125}px`;
+                instructionElement.style.color = textColor;
+                instructionElement.style.fontSize = `${baseSize}px`;
+            }
+
+            const scoreElement = document.getElementById('score');
+            if (scoreElement) {
+                scoreElement.style.color = textColor;
+                scoreElement.style.fontSize = `${baseSize * 0.875}px`;
             }
 
             const successTextElement = document.getElementById('success-text');
             if (successTextElement) {
                 successTextElement.textContent = successMessage;
                 successTextElement.style.color = textColor;
-                successTextElement.style.fontSize = `${baseSize * 1.75}px`;
+                successTextElement.style.fontSize = `${baseSize * 1.5}px`;
             }
 
             const resetBtn = document.getElementById('reset-btn');
             if (resetBtn) {
                 resetBtn.style.backgroundColor = primaryActionColor;
-                resetBtn.style.fontSize = `${baseSize * 1.125}px`;
+                resetBtn.style.fontSize = `${baseSize}px`;
             }
 
             const cards = document.querySelectorAll('.card');
@@ -400,6 +291,16 @@
             const successBox = document.getElementById('success-message');
             if (successBox) {
                 successBox.style.backgroundColor = surfaceColor;
+                successBox.style.borderColor = secondaryActionColor;
+            }
+
+            updateScore();
+        }
+
+        function updateScore() {
+            const scoreElement = document.getElementById('score');
+            if (scoreElement) {
+                scoreElement.textContent = `จับคู่ได้: ${matchedPairs}/${items.length}`;
             }
         }
 
@@ -475,36 +376,29 @@
             const appDiv = document.getElementById('app');
             
             appDiv.innerHTML = `
-                <div class="min-h-full p-8">
-                    <!-- Decorative elements -->
-                    <div class="fixed top-10 left-10 text-6xl float-animation" style="animation-delay: 0s;">💻</div>
-                    <div class="fixed top-20 right-20 text-5xl float-animation" style="animation-delay: 0.5s;">🖱️</div>
-                    <div class="fixed bottom-20 left-20 text-5xl float-animation" style="animation-delay: 1s;">⌨️</div>
-                    <div class="fixed bottom-10 right-10 text-6xl float-animation" style="animation-delay: 1.5s;">🖥️</div>
-                    
-                    <div class="max-w-6xl mx-auto relative z-10">
-                        <header class="text-center mb-12">
-                            <div class="bg-white/20 backdrop-blur-md rounded-3xl p-8 shadow-2xl border-4 border-white/30 mb-8">
-                                <h1 id="title" class="font-black mb-6 gradient-text text-shadow"></h1>
-                                <p id="instruction" class="mb-8 text-white drop-shadow-lg font-bold"></p>
-                                <button id="reset-btn" class="text-white px-10 py-4 rounded-full font-bold shadow-2xl hover:shadow-xl transition-all duration-300 transform hover:scale-110 hover:rotate-3 border-4 border-white/50">
-                                    🔄 เริ่มเกมใหม่
+                <div class="min-h-full p-6 md:p-10">
+                    <div class="max-w-5xl mx-auto">
+                        <header class="text-center mb-10">
+                            <h1 id="title" class="font-bold mb-3"></h1>
+                            <p id="instruction" class="mb-6 opacity-70"></p>
+                            
+                            <div class="flex items-center justify-center gap-4 mb-6">
+                                <div id="score" class="font-medium px-6 py-2 rounded-full glass border-2" style="border-color: ${defaultConfig.primary_action_color}">
+                                    จับคู่ได้: 0/${items.length}
+                                </div>
+                                <button id="reset-btn" class="text-white px-6 py-2 rounded-full font-medium shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105">
+                                    ↻ เริ่มใหม่
                                 </button>
                             </div>
                         </header>
 
                         <main>
-                            <div id="game-grid" class="grid grid-cols-3 md:grid-cols-4 gap-6 mb-8"></div>
+                            <div id="game-grid" class="grid grid-cols-3 md:grid-cols-4 gap-4 mb-8"></div>
                             
-                            <div id="success-message" class="hidden text-center p-10 rounded-3xl shadow-2xl border-4 backdrop-blur-md" style="border-color: #10B981;">
-                                <div class="text-8xl mb-6">🎉🏆🎊</div>
-                                <p id="success-text" class="font-black mb-6"></p>
-                                <div class="flex justify-center gap-4 text-5xl">
-                                    <span class="float-animation" style="animation-delay: 0s;">⭐</span>
-                                    <span class="float-animation" style="animation-delay: 0.2s;">🌟</span>
-                                    <span class="float-animation" style="animation-delay: 0.4s;">✨</span>
-                                    <span class="float-animation" style="animation-delay: 0.6s;">💫</span>
-                                </div>
+                            <div id="success-message" class="hidden text-center p-8 rounded-3xl glass shadow-2xl border-2 max-w-md mx-auto">
+                                <div class="text-6xl mb-4">🎉</div>
+                                <p id="success-text" class="font-bold mb-4"></p>
+                                <div class="text-4xl">✨ 🏆 ✨</div>
                             </div>
                         </main>
                     </div>
@@ -524,5 +418,5 @@
             renderGame();
         });
     </script>
- <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ab151b6168d4f52',t:'MTc2NTI0OTkyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ab156fef7994f52',t:'MTc2NTI1MDE0NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
